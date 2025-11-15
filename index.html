@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExchangeMaster - 专业货币兑换工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-exchange-alt"></i>
+                <h1>ExchangeMaster</h1>
+            </div>
+            <p class="subtitle">专业货币兑换工具</p>
+        </header>
+
+        <!-- 主要兑换区域 -->
+        <main class="main-content">
+            <div class="exchange-card">
+                <h2>货币兑换</h2>
+
+                <!-- 源货币 -->
+                <div class="currency-input-group">
+                    <label>您有</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="fromAmount" class="amount-input" placeholder="0.00" value="1000">
+                        <div class="currency-select" id="fromCurrencySelect">
+                            <img class="flag-icon" id="fromFlag" src="" alt="">
+                            <span id="fromCurrency">USD</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交换按钮 -->
+                <div class="swap-button-container">
+                    <button class="swap-button" id="swapButton">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+
+                <!-- 目标货币 -->
+                <div class="currency-input-group">
+                    <label>兑换为</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="toAmount" class="amount-input" placeholder="0.00" readonly>
+                        <div class="currency-select" id="toCurrencySelect">
+                            <img class="flag-icon" id="toFlag" src="" alt="">
+                            <span id="toCurrency">CNY</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 汇率信息 -->
+                <div class="rate-info">
+                    <p id="rateDisplay">1 USD = 7.24 CNY</p>
+                    <span class="rate-update">模拟数据 • 仅供参考</span>
+                </div>
+            </div>
+
+            <!-- 货币选择面板 -->
+            <div class="currency-panel" id="currencyPanel">
+                <div class="panel-header">
+                    <h3>选择货币</h3>
+                    <button class="close-button" id="closePanelButton">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="currency-list" id="currencyList"></div>
+            </div>
+
+            <!-- 图表区域 -->
+            <div class="chart-card">
+                <h3>汇率走势（近30天）</h3>
+                <canvas id="rateChart"></canvas>
+            </div>
+
+            <!-- 货币信息卡片 -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="card-header">
+                        <img class="card-flag" id="infoFlag1" src="" alt="">
+                        <h4 id="infoCurrency1">USD</h4>
+                    </div>
+                    <p class="card-name" id="infoName1">美元</p>
+                    <p class="card-country" id="infoCountry1">美国</p>
+                    <p class="card-symbol" id="infoSymbol1">符号: $</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-header">
+                        <img class="card-flag" id="infoFlag2" src="" alt="">
+                        <h4 id="infoCurrency2">CNY</h4>
+                    </div>
+                    <p class="card-name" id="infoName2">人民币</p>
+                    <p class="card-country" id="infoCountry2">中国</p>
+                    <p class="card-symbol" id="infoSymbol2">符号: ¥</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2025 ExchangeMaster | 模拟汇率数据，仅供参考</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
